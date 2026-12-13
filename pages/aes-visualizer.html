@@ -1,0 +1,417 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CryptX | AES Visualizer</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <nav class="navbar">
+
+        <a href="../index.html" class="logo">
+            <span class="logo-icon">⬡</span>
+            CryptX
+        </a>
+
+        <div class="nav-links">
+            <a href="../index.html">Home</a>
+            <a href="../index.html#workflow">Workflow</a>
+            <a href="#aes-lab">AES Lab</a>
+        </div>
+
+        <a href="../index.html#visualizer" class="nav-button">
+            Main Visualizer →
+        </a>
+
+    </nav>
+
+
+    <!-- AES HERO -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <div class="tagline">
+                AES-256-GCM ALGORITHM EXPLORER
+            </div>
+
+            <h1>
+                Explore the
+                <span>AES Algorithm.</span>
+            </h1>
+
+            <p>
+                Understand how AES transforms plaintext into
+                ciphertext through substitution, shifting,
+                mixing and key addition.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="#aes-lab" class="start-button">
+                    Explore AES →
+                </a>
+
+                <a href="../index.html" class="secondary-button">
+                    Back to Home
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- AES INFORMATION -->
+
+    <section class="features-section">
+
+        <div class="section-heading">
+
+            <div class="section-tag">AES FUNDAMENTALS</div>
+
+            <h2>Understanding AES-256</h2>
+
+            <p>
+                Advanced Encryption Standard with a 256-bit
+                secret key and 128-bit data block.
+            </p>
+
+        </div>
+
+        <div class="features-container">
+
+            <div class="feature-card">
+
+                <div class="feature-icon">🔐</div>
+
+                <h3>256-bit Key</h3>
+
+                <p>
+                    AES-256 uses a 256-bit secret key for
+                    encryption and decryption.
+                </p>
+
+            </div>
+
+            <div class="feature-card">
+
+                <div class="feature-icon">🔄</div>
+
+                <h3>14 Rounds</h3>
+
+                <p>
+                    AES-256 performs 14 rounds of cryptographic
+                    transformations.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- AES VISUALIZATION AREA -->
+
+    <section class="visualizer-section" id="aes-lab">
+
+        <div class="section-heading">
+
+            <div class="section-tag">INTERACTIVE AES LAB</div>
+
+            <h2>AES Round Explorer</h2>
+
+            <p>
+                Select a transformation to understand its
+                purpose inside the AES algorithm.
+            </p>
+
+        </div>
+
+
+        <div class="input-card">
+
+            <div class="input-card-header">
+
+                <h3>AES Transformations</h3>
+
+                <span class="encryption-badge">
+                    AES-256
+                </span>
+
+            </div>
+
+
+            <div class="aes-round-navigation">
+
+                <button class="aes-step active" data-aes-step="0">
+                    SubBytes
+                </button>
+
+                <button class="aes-step" data-aes-step="1">
+                    ShiftRows
+                </button>
+
+                <button class="aes-step" data-aes-step="2">
+                    MixColumns
+                </button>
+
+                <button class="aes-step" data-aes-step="3">
+                    AddRoundKey
+                </button>
+
+            </div>
+
+
+            <div class="aes-explanation">
+
+                <div class="aes-step-number" id="aes-step-number">
+                    TRANSFORMATION 01
+                </div>
+
+                <h3 id="aes-step-title">
+                    SubBytes
+                </h3>
+
+                <p id="aes-step-description">
+                    SubBytes replaces each byte in the AES state
+                    with another byte using the substitution box.
+                </p>
+
+                <div class="aes-example">
+
+                    <h4>Purpose</h4>
+
+                    <p id="aes-step-purpose">
+                        Introduces non-linearity into the AES algorithm.
+                    </p>
+
+                </div>
+
+
+<div class="state-matrix-section">
+
+    <h4> AES STATE MATRIX </h4>
+
+    <p>
+        The following 16 bytes are arranged into a
+        4 × 4 matrix in column-major order.
+    </p>
+
+    <div class="state-matrix" id="aes-state-matrix">
+
+        <div class="state-cell">00</div>
+        <div class="state-cell">44</div>
+        <div class="state-cell">88</div>
+        <div class="state-cell">CC</div>
+
+        <div class="state-cell">11</div>
+        <div class="state-cell">55</div>
+        <div class="state-cell">99</div>
+        <div class="state-cell">DD</div>
+
+        <div class="state-cell">22</div>
+        <div class="state-cell">66</div>
+        <div class="state-cell">AA</div>
+        <div class="state-cell">EE</div>
+
+        <div class="state-cell">33</div>
+        <div class="state-cell">77</div>
+        <div class="state-cell">BB</div>
+        <div class="state-cell">FF</div>
+
+    </div>
+
+</div>
+
+
+            </div>
+
+
+            <div class="aes-navigation-controls">
+
+                <button id="aes-prev" disabled>
+                    ← Previous
+                </button>
+
+                <span id="aes-progress">
+                    1 / 4
+                </span>
+
+                <button id="aes-next">
+                    Next Transformation →
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- AES-256 KEY EXPANSION -->
+
+    <section class="key-expansion-section">
+
+        <div class="section-heading">
+
+            <div class="section-tag">AES-256 KEY SCHEDULE</div>
+
+            <h2>Key Expansion Explorer</h2>
+
+            <p>
+                AES-256 expands one 256-bit secret key into
+                60 words, which form 15 round keys.
+            </p>
+
+        </div>
+
+        <div class="key-expansion-summary">
+
+            <div class="key-summary-card">
+                <span>KEY SIZE</span>
+                <h3>256 Bits</h3>
+            </div>
+
+            <div class="key-summary-card">
+                <span>GENERATED WORDS</span>
+                <h3 id="aes-word-count">60</h3>
+            </div>
+
+            <div class="key-summary-card">
+                <span>ROUND KEYS</span>
+                <h3 id="aes-round-key-count">15</h3>
+            </div>
+
+        </div>
+
+        <div class="round-keys-container" id="aes-round-keys">
+        </div>
+
+    </section>
+
+    <!-- W8 KEY GENERATION BREAKDOWN -->
+
+<section class="key-breakdown-section">
+
+    <div class="section-heading">
+
+        <div class="section-tag">INTERACTIVE KEY SCHEDULE</div>
+
+        <h2>How Is W8 Generated?</h2>
+
+        <p>
+            Explore the four operations used to generate
+            the ninth word of the AES-256 expanded key.
+        </p>
+
+    </div>
+
+    <div class="key-breakdown-card">
+
+        <div class="key-operation">
+
+            <span>STEP 01</span>
+
+            <h3>Original Word W7</h3>
+
+            <div class="key-bytes" id="w7-value"></div>
+
+        </div>
+
+        <div class="key-operation">
+
+            <span>STEP 02</span>
+
+            <h3>RotWord</h3>
+
+            <p>Rotate all bytes one position to the left.</p>
+
+            <div class="key-bytes" id="rotword-value"></div>
+
+        </div>
+
+        <div class="key-operation">
+
+            <span>STEP 03</span>
+
+            <h3>SubWord</h3>
+
+            <p>Replace each byte using the AES S-Box.</p>
+
+            <div class="key-bytes" id="subword-value"></div>
+
+        </div>
+
+        <div class="key-operation">
+
+            <span>STEP 04</span>
+
+            <h3>Apply Rcon</h3>
+
+            <p>XOR the first byte with the round constant.</p>
+
+            <div class="key-bytes" id="rcon-value"></div>
+
+        </div>
+
+        <div class="key-operation">
+
+            <span>STEP 05</span>
+
+            <h3>XOR with W0</h3>
+
+            <p>Combine the transformed word with W0.</p>
+
+            <div class="key-bytes" id="w0-value"></div>
+
+        </div>
+
+        <div class="key-result">
+
+            <span>FINAL GENERATED WORD</span>
+
+            <h2 id="w8-result"></h2>
+
+        </div>
+
+    </div>
+
+</section>
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="footer-logo">
+            ⬡ CryptX
+        </div>
+
+        <p>
+            AES-256 Educational Visualizer
+        </p>
+
+        <p class="footer-note">
+            Educational demonstration of AES transformations.
+        </p>
+
+    </footer>
+
+
+    <script src="../js/aes-visualizer.js"></script>
+
+</body>
+
+</html>
